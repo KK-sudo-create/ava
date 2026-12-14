@@ -25,7 +25,7 @@ class handler(BaseHTTPRequestHandler):
    with urllib.request.urlopen(req,timeout=40) as r: result=json.load(r)
    data=result['data']; url=data['payment_url']; assert url.startswith('https://') and data.get('transaction_environment')=='sandbox'
    self.send(200,{'url':url,'reference':ref})
- except urllib.error.HTTPError as e:
+  except urllib.error.HTTPError as e:
    detail = e.read(2000).decode("utf-8", errors="replace")
    print("PrimePay HTTP status:", e.code)
    print("PrimePay request ID:", e.headers.get("x-request-id"))
